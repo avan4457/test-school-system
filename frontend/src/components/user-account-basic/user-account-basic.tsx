@@ -45,7 +45,7 @@ export const UserAccountBasic = ({ data }: { data: UserAccountBasicDataProps }) 
       {
         accessorKey: 'systemAccess',
         header: 'System Access',
-        Cell: ({ cell }) => <>{cell.getValue<boolean>().toString()}</>
+        Cell: ({ cell }) => <>{cell.getValue<boolean>()?.toString()}</>
       },
       {
         accessorKey: 'lastLogin',

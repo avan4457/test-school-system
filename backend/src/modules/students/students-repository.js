@@ -7,7 +7,7 @@ const getRoleId = async (roleName) => {
     return rows[0].id;
 }
 
-const findAllStudents = async (payload) => {
+const findAllStudents = async (payload = {}) => {
     const { name, className, section, roll } = payload;
     let query = `
         SELECT
@@ -15,9 +15,13 @@ const findAllStudents = async (payload) => {
             t1.name,
             t1.email,
             t1.last_login AS "lastLogin",
-            t1.is_active AS "systemAccess"
+            t1.is_active AS "systemAccess",
+            t3.class_name AS "class",
+            t3.section_name AS "section",
+            t3.roll
         FROM users t1
         LEFT JOIN user_profiles t3 ON t1.id = t3.user_id
+        LEFT JOIN classes t4 ON t3.class_name = t4.name
         WHERE t1.role_id = 3`;
     let queryParams = [];
     if (name) {
@@ -25,7 +29,7 @@ const findAllStudents = async (payload) => {
         queryParams.push(name);
     }
     if (className) {
-        query += ` AND t3.class_name = $${queryParams.length + 1}`;
+        query += ` AND t4.id = $${queryParams.length + 1}`;
         queryParams.push(className);
     }
     if (section) {
@@ -111,11 +115,19 @@ const findStudentToUpdate = async (paylaod) => {
     return rows;
 }
 
+const deleteStudent = async (id) => {
+    const query = `DELETE FROM users WHERE id = $1`;
+    const queryParams = [id];
+    const { rowCount } = await processDBRequest({ query, queryParams });
+    return rowCount;
+}
+
 module.exports = {
     getRoleId,
     findAllStudents,
     addOrUpdateStudent,
     findStudentDetail,
     findStudentToSetStatus,
-    findStudentToUpdate
+    findStudentToUpdate,
+    deleteStudent
 };

@@ -85,8 +85,9 @@ export const NoticeForm: React.FC<Props> = ({
         size='small'
         sx={{ marginTop: '20px' }}
       />
+      {/* fixed field registration by changing 'content' to 'description' */}
       <TextField
-        {...register('content')}
+        {...register('description')} 
         error={Boolean(errors.description)}
         helperText={errors.description?.message}
         type='text'
